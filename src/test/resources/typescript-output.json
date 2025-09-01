@@ -1,0 +1,116 @@
+{
+  "nullToString": [
+    {
+      "type": "REMOVE",
+      "key": "key",
+      "value": null
+    },
+    {
+      "type": "ADD",
+      "key": "key",
+      "value": "value"
+    }
+  ],
+  "typeChangeAsReplace": [
+    {
+      "type": "REMOVE",
+      "key": "value",
+      "value": 1
+    },
+    {
+      "type": "ADD",
+      "key": "value",
+      "value": "a"
+    }
+  ],
+  "typeChangeAsUpdate": [
+    {
+      "type": "UPDATE",
+      "key": "value",
+      "value": "a",
+      "oldValue": 1
+    }
+  ],
+  "undefinedToNull": [
+    {
+      "type": "ADD",
+      "key": "key",
+      "value": null
+    }
+  ],
+  "rootLevelTypeChange": [
+    {
+      "type": "REMOVE",
+      "key": "$root",
+      "value": 1
+    },
+    {
+      "type": "ADD",
+      "key": "$root",
+      "value": "a"
+    }
+  ],
+  "atomicChanges": [
+    {
+      "type": "UPDATE",
+      "key": "name",
+      "value": "smith",
+      "oldValue": "joe",
+      "path": "$.name",
+      "valueType": "String"
+    },
+    {
+      "type": "REMOVE",
+      "key": "mixed",
+      "value": 10,
+      "path": "$.mixed",
+      "valueType": "Number"
+    },
+    {
+      "type": "ADD",
+      "key": "mixed",
+      "value": "10",
+      "path": "$.mixed",
+      "valueType": "String"
+    },
+    {
+      "type": "UPDATE",
+      "key": "inner",
+      "value": 2,
+      "oldValue": 1,
+      "path": "$.nested.inner",
+      "valueType": "Number"
+    },
+    {
+      "type": "UPDATE",
+      "key": "age",
+      "value": 0,
+      "oldValue": 1,
+      "path": "$.children[?(@.name=='kid1')].age",
+      "valueType": "Number"
+    },
+    {
+      "type": "ADD",
+      "key": "kid3",
+      "value": {
+        "name": "kid3",
+        "age": 3
+      },
+      "path": "$.children[?(@.name=='kid3')]",
+      "valueType": "Object"
+    },
+    {
+      "type": "REMOVE",
+      "key": "age",
+      "value": 55,
+      "path": "$.age",
+      "valueType": "Number"
+    },
+    {
+      "type": "REMOVE",
+      "key": "empty",
+      "path": "$.empty",
+      "valueType": "undefined"
+    }
+  ]
+}
